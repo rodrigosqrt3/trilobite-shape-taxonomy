@@ -10,5 +10,5 @@ cat("read:", length(lmks), "\n")
 saveRDS(list(meta = mp, lmks = lmks), paste0(dir, "pygidia_raw.rds"))
 str(lmks[1], max.level = 3)
 # structure: number of landmarks and points per curve
-est <- t(sapply(lmks, function(z) { if (is.list(z) && !is.null(z$landmarks.pixel)) c(nlm = nrow(z$landmarks.pixel), ncv = length(z$curves.pixel), npts = paste(sapply(z$curves.pixel, function(cc) if (is.list(cc)) length(cc) else nrow(cc)), collapse = "/")) else c(NA, NA, NA) }))
-print(head(est, 8)); print(table(est[, "nlm"], est[, "ncv"], useNA = "a"))
+est <- t(sapply(lmks, function(z) c(plm = z$plm, z$cv.pts[c("axis", "border", "margin")])))
+print(head(est, 8)); print(table(est[, "plm"], useNA = "a"))
